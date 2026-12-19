@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A simple expense tracker built with HTML, CSS and JavaScript." />
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Expense Tracker</h1>
+        <p>Track daily spending, category totals and monthly expenses.</p>
+      </div>
+      <button id="exportBtn" class="secondary" type="button">Export CSV</button>
+    </header>
+
+    <section class="summary" aria-label="Expense summary">
+      <article class="card">
+        <span>Total spent</span>
+        <strong id="totalSpent">₹0</strong>
+      </article>
+      <article class="card">
+        <span>This month</span>
+        <strong id="monthSpent">₹0</strong>
+      </article>
+      <article class="card">
+        <span>Transactions</span>
+        <strong id="transactionCount">0</strong>
+      </article>
+    </section>
+
+    <section class="layout">
+      <form id="expenseForm" class="panel">
+        <h2>Add expense</h2>
+
+        <label>
+          Title
+          <input id="title" type="text" placeholder="e.g. Lunch" required maxlength="60" />
+        </label>
+
+        <label>
+          Amount (₹)
+          <input id="amount" type="number" placeholder="e.g. 250" required min="1" step="0.01" />
+        </label>
+
+        <label>
+          Category
+          <select id="category" required>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Education</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+        </label>
+
+        <label>
+          Date
+          <input id="date" type="date" required />
+        </label>
+
+        <button class="primary" type="submit">Add expense</button>
+        <p id="formMessage" class="message" role="status"></p>
+      </form>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Expenses</h2>
+          <select id="filterCategory" aria-label="Filter by category">
+            <option value="All">All categories</option>
+            <option>Food</option>
+            <option>Transport</option>
+            <option>Education</option>
+            <option>Shopping</option>
+            <option>Entertainment</option>
+            <option>Health</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <input id="search" class="search" type="search" placeholder="Search expenses..." aria-label="Search expenses" />
+        <ul id="expenseList" class="expense-list"></ul>
+        <p id="emptyState" class="empty">No expenses yet. Add your first expense.</p>
+      </section>
+    </section>
+
+    <section class="panel">
+      <h2>Category breakdown</h2>
+      <div id="categoryBreakdown" class="breakdown"></div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
